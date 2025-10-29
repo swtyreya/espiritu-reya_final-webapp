@@ -2,14 +2,7 @@
 require_once __DIR__ . '/../includes/db.php';
 session_start();
 
-// ✅ If accessed directly (not from index or login)
-$referer = $_SERVER['HTTP_REFERER'] ?? '';
-if (!str_contains($referer, 'index.php') && !str_contains($referer, 'login.php')) {
-    header('Location: /iLoveVet/index.php');
-    exit;
-}
-
-// ✅ If already logged in → go to dashboard
+// If already logged in → go to dashboard
 if (isset($_SESSION['user']) && !empty($_SESSION['user']['id'])) {
     $role = $_SESSION['user']['role'] ?? '';
     switch ($role) {

@@ -1,5 +1,6 @@
+// di nagamit 
 <?php
-require_once __DIR__ . '/../../includes/db.php'; // your DB connection file
+require_once __DIR__ . '/../../includes/db.php'; 
 
 header('Content-Type: application/json');
 

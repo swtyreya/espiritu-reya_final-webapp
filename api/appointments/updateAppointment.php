@@ -36,7 +36,7 @@ try {
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);
 
-    // ✅ Log update to activity_logs
+    //  Log update to activity_logs
     $apptId = $data['id'];
     $status = $data['status'] ?? 'unspecified';
     $actor = ($_SESSION['user']['firstName'] ?? 'System') . ' ' . ($_SESSION['user']['lastName'] ?? '');

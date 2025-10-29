@@ -3,7 +3,7 @@ header('Content-Type: application/json');
 require_once __DIR__ . '/../../includes/db.php';
 
 try {
-  // 1️⃣ Get raw counts per month from the database
+  //  Get raw counts per month from the database
   $stmt = $pdo->query("
     SELECT 
       DATE_FORMAT(appointment_date, '%Y-%m') AS ym,
@@ -15,7 +15,7 @@ try {
   ");
   $rows = $stmt->fetchAll(PDO::FETCH_KEY_PAIR); // ['2025-05' => 10, '2025-06' => 8, ...]
 
-  // 2️⃣ Generate all 6 months including missing ones
+  //  Generate all 6 months including missing ones
   $months = [];
   $counts = [];
   for ($i = 5; $i >= 0; $i--) {
@@ -24,7 +24,7 @@ try {
     $counts[] = isset($rows[$date]) ? (int)$rows[$date] : 0;
   }
 
-  // 3️⃣ Return consistent format
+  //  Return consistent format
   echo json_encode([
   'labels' => array_values($months),
   'counts' => array_map('intval', $counts)

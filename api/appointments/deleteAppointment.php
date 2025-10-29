@@ -27,7 +27,7 @@ try {
     $stmt = $pdo->prepare("DELETE FROM appointments WHERE id = ?");
     $stmt->execute([$id]);
 
-    // ✅ Log deletion
+    //  Log deletion
     $actor = ($_SESSION['user']['firstName'] ?? 'System') . ' ' . ($_SESSION['user']['lastName'] ?? '');
     $role = $_SESSION['user']['role'] ?? 'system';
     $desc = $appt

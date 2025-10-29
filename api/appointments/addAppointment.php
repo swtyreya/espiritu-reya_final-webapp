@@ -25,16 +25,16 @@ try {
 
     $newId = $pdo->lastInsertId();
 
-    // 🐾 Fetch pet name for logging
+    // Fetch pet name for logging
     $petStmt = $pdo->prepare("SELECT pet_name FROM pets WHERE id = ?");
     $petStmt->execute([$data['pet_id']]);
     $petName = $petStmt->fetchColumn() ?: '(Unknown Pet)';
 
-    // 🧍 Get actor details
+    // Get actor details
     $actor = ($_SESSION['user']['firstName'] ?? 'System') . ' ' . ($_SESSION['user']['lastName'] ?? '');
     $role = $_SESSION['user']['role'] ?? 'system';
 
-    // 📝 Log action
+    // Log action
     $action = "Added new appointment for pet '{$petName}' on {$data['appointment_date']}.";
     log_activity($pdo, $action, 'appointments', $newId);
 
